@@ -1,4 +1,4 @@
-export interface Categories {
+export interface MenuCategory {
   id: string;
   name: string;
 }
@@ -14,6 +14,6 @@ export interface MenuItem {
 }
 
 export interface MenuResponse {
-  categories: Categories[];
+  categories: MenuCategory[];
   menuItems: MenuItem[];
 }
