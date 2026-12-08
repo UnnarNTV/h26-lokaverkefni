@@ -1,0 +1,118 @@
+{
+  "categories": [
+    { "id": "forrettir", "name": "Forréttir" },
+    { "id": "adalrettir", "name": "Aðalréttir" },
+    { "id": "vefjur-og-samlokur", "name": "Vefjur og samlokur" },
+    { "id": "medlaeti", "name": "Meðlæti" }
+  ],
+  "menuItems": [
+    {
+      "id": 1,
+      "name": "Kjúklingasalat með fersku grænmeti",
+      "description": "Grillaður kjúklingur á blönduðu salati með tómötum, gúrku, rauðlauk og hunangssinnepssósu.",
+      "price": 3490,
+      "category": "forrettir",
+      "vegetarian": false,
+      "allergens": ["sinnep"]
+    },
+    {
+      "id": 2,
+      "name": "Klassískt Caesar salat",
+      "description": "Romaine-salat, brauðteningar, parmesan og heimagerð Caesar-sósa.",
+      "price": 3290,
+      "category": "forrettir",
+      "vegetarian": true,
+      "allergens": ["glúten", "mjólk", "egg"]
+    },
+    {
+      "id": 3,
+      "name": "Asískt kjúklingasalat með sesamsósu",
+      "description": "Kjúklingur, hvítkál, gulrætur, kóríander og ristuð sesamfræ með sesam- og engifersósu.",
+      "price": 3690,
+      "category": "forrettir",
+      "vegetarian": false,
+      "allergens": ["sesam", "soja"]
+    },
+    {
+      "id": 4,
+      "name": "Grillaður kjúklingur með kartöflum og salati",
+      "description": "Kjúklingabringa af grillinu með ofnbökuðum kartöflum, fersku salati og kryddsmjöri.",
+      "price": 4990,
+      "category": "adalrettir",
+      "vegetarian": false,
+      "allergens": ["mjólk"]
+    },
+    {
+      "id": 5,
+      "name": "Lax með sítrónusósu",
+      "description": "Pönnusteiktur íslenskur lax með sítrónu- og dillsósu, kartöflumús og grænmeti.",
+      "price": 5690,
+      "category": "adalrettir",
+      "vegetarian": false,
+      "allergens": ["fiskur", "mjólk"]
+    },
+    {
+      "id": 6,
+      "name": "Grænmetispasta með pestó",
+      "description": "Pasta með heimagerðu basilpestói, grilluðu grænmeti og parmesan.",
+      "price": 4290,
+      "category": "adalrettir",
+      "vegetarian": true,
+      "allergens": ["glúten", "mjólk", "hnetur"]
+    },
+    {
+      "id": 7,
+      "name": "Kjúklingapanini með mozzarella",
+      "description": "Ristað panini með kjúklingi, mozzarella, tómötum og basilíku.",
+      "price": 2990,
+      "category": "vefjur-og-samlokur",
+      "vegetarian": false,
+      "allergens": ["glúten", "mjólk"]
+    },
+    {
+      "id": 8,
+      "name": "Kjúklingasalatssamloka",
+      "description": "Kjúklingasalat með sellerí og majónesi í grófu brauði.",
+      "price": 2790,
+      "category": "vefjur-og-samlokur",
+      "vegetarian": false,
+      "allergens": ["glúten", "egg", "sellerí"]
+    },
+    {
+      "id": 9,
+      "name": "Buffalo-kjúklingavefja",
+      "description": "Sterkur buffalo-kjúklingur, kál og gráðaostasósa í tortillu.",
+      "price": 3190,
+      "category": "vefjur-og-samlokur",
+      "vegetarian": false,
+      "allergens": ["glúten", "mjólk"]
+    },
+    {
+      "id": 10,
+      "name": "Sætar kartöflufranskar",
+      "description": "Stökkar sætar kartöflufranskar með chilimajó.",
+      "price": 1590,
+      "category": "medlaeti",
+      "vegetarian": true,
+      "allergens": ["egg"]
+    },
+    {
+      "id": 11,
+      "name": "Hvítlauksfranskar",
+      "description": "Franskar með hvítlauk, steinselju og sjávarsalti.",
+      "price": 1490,
+      "category": "medlaeti",
+      "vegetarian": true,
+      "allergens": []
+    },
+    {
+      "id": 12,
+      "name": "Grillað grænmeti",
+      "description": "Kúrbítur, paprika, rauðlaukur og sveppir af grillinu með ólífuolíu.",
+      "price": 1890,
+      "category": "medlaeti",
+      "vegetarian": true,
+      "allergens": []
+    }
+  ]
+}
