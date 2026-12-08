@@ -14,9 +14,9 @@ export function useFetch<T>(url: string) {
         if (!response.ok) {
           throw new Error(`Error: ${response.status} - ${response.statusText}`);
         }
-        const responceData = response.json() as T;
+        const responseData = (await response.json()) as T;
         if (!ignore) {
-          setData(responceData);
+          setData(responseData);
         }
       } catch (err) {
         if (!ignore) {
