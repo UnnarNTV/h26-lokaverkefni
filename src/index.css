@@ -33,6 +33,7 @@ body {
 h1 {
   font-size: 3rem;
   color: var(--heading-font-color-dark);
+  text-shadow: 0 0 5px #000000;
   margin: 0;
   text-wrap: nowrap;
 }
@@ -87,6 +88,7 @@ main {
 
 .slogan {
   font-size: 1.2rem;
+  text-shadow: 0 0 3px #000000;
 }
 
 .slogan p {
