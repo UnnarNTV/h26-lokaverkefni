@@ -28,8 +28,21 @@ export function Home() {
         <p className="slogan">Góður matur – góð stund</p>
       </div>
       <div className="card--normal">
+        <h3>Góð tilvitnun</h3>
         <p className="quote">"{quoteData.quote}"</p>
         <p className="author">- {quoteData.author}</p>
+      </div>
+      <div className="card--normal">
+        <h3>Velkomin á Nordic Bites!</h3>
+        <p>
+          Á Nordic Bites mætast norræn matarhefð og nútímaleg matargerð í
+          hlýlegu og afslöppuðu umhverfi. Við leggjum áherslu á ferskt hráefni,
+          fjölbreytt bragð og rétti sem gleðja bæði auga og bragðlauka. Hvort
+          sem þú vilt njóta notalegrar kvöldstundar með ástvinum, hitta vini
+          yfir góðri máltíð eða einfaldlega gera þér dagamun, tökum við vel á
+          móti þér. Komdu og njóttu þess besta sem norræn matargerð hefur upp á
+          að bjóða. <em>Góður matur – góð stund.</em>
+        </p>
       </div>
       <h2>Vinsælir réttir</h2>
       {menuData.menuItems.slice(0, 3).map((menuItem) => (
