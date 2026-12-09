@@ -27,13 +27,13 @@ export function Home() {
         <h1>Nordic Bites</h1>
         <p className="slogan">Góður matur – góð stund</p>
       </div>
-      <div className="card--normal">
-        <h3>Góð tilvitnun</h3>
+      <section className="card--normal">
+        <h2>Góð tilvitnun</h2>
         <p className="quote">"{quoteData.quote}"</p>
         <p className="author">- {quoteData.author}</p>
-      </div>
-      <div className="card--normal">
-        <h3>Velkomin á Nordic Bites!</h3>
+      </section>
+      <section className="card--normal">
+        <h2>Velkomin á Nordic Bites!</h2>
         <p>
           Á Nordic Bites mætast norræn matarhefð og nútímaleg matargerð í
           hlýlegu og afslöppuðu umhverfi. Við leggjum áherslu á ferskt hráefni,
@@ -43,11 +43,13 @@ export function Home() {
           móti þér. Komdu og njóttu þess besta sem norræn matargerð hefur upp á
           að bjóða. <em>Góður matur – góð stund.</em>
         </p>
-      </div>
-      <h2>Vinsælir réttir</h2>
-      {menuData.menuItems.slice(0, 3).map((menuItem) => (
-        <MenuItemCard key={menuItem.id} menuItem={menuItem} />
-      ))}
+      </section>
+      <section className="card--normal">
+        <h2>Vinsælir réttir</h2>
+        {menuData.menuItems.slice(0, 3).map((menuItem) => (
+          <MenuItemCard key={menuItem.id} menuItem={menuItem} />
+        ))}
+      </section>
     </>
   );
 }
