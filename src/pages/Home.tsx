@@ -1,3 +1,7 @@
 export function Home() {
-  return <h1>Nordic Bites Home Page</h1>;
+  return (
+    <div className="card">
+      <h1>Nordic Bites Home Page</h1>
+    </div>
+  );
 }

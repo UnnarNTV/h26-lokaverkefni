@@ -1,9 +1,73 @@
+/* Generic elements */
+:root {
+  --primary-color: #faf2bf;
+  --secondary-color: #fbc800;
+  --ternary-color: #000000;
+
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-image: url("./assets/stone-wall.png");
+  background-repeat: repeat;
+  background-size: 90%;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+/* Header */
+header {
+  background-color: var(--ternary-color);
+}
 nav {
   display: flex;
-  gap: 10px;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--secondary-color);
+}
+
+nav a {
+  text-decoration: none;
+}
+
+nav a:visited {
+  color: var(--primary-color);
 }
 
 nav a.active {
-  font-weight: 700;
   color: orange;
+  text-shadow: 0 0 7px var(--secondary-color);
+  text-decoration: underline;
+}
+
+/* Main */
+main {
+  margin: var(--space-4) var(--space-2);
+  flex-grow: 1;
+}
+
+.card {
+  border: 5px double var(--secondary-color);
+  padding: var(--space-2) var(--space-3);
+  background-color: #00000080;
+}
+
+/* Footer */
+footer {
+  background-color: var(--ternary-color);
+  padding: var(--space-2);
 }
