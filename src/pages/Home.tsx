@@ -25,14 +25,13 @@ export function Home() {
     <>
       <div className="hero">
         <h1>Nordic Bites</h1>
-        <div className="slogan">
-          <p>„Góður matur – góð stund“</p>
-        </div>
+        <p className="slogan">Góður matur – góð stund</p>
       </div>
       <div className="card--normal">
         <p className="quote">"{quoteData.quote}"</p>
         <p className="author">- {quoteData.author}</p>
       </div>
+      <h2>Vinsælir réttir</h2>
       {menuData.menuItems.slice(0, 3).map((menuItem) => (
         <MenuItemCard key={menuItem.id} menuItem={menuItem} />
       ))}

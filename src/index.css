@@ -2,6 +2,7 @@
 :root {
   --primary-font-color-dark: #faf2bf;
   --secondary-font-color-dark: #fbc800;
+  --heading-font-color-dark: #ffe167;
   --ternary-color-dark: #000000;
   --border-color-dark: #fbc800;
 
@@ -30,10 +31,14 @@ body {
 }
 
 h1 {
-  font-size: 2.7rem;
-  color: var(--secondary-font-color-dark);
+  font-size: 3rem;
+  color: var(--heading-font-color-dark);
   margin: 0;
   text-wrap: nowrap;
+}
+
+h2 {
+  text-align: center;
 }
 
 /* Header */
@@ -50,6 +55,7 @@ nav {
 
 nav a {
   text-decoration: none;
+  color: var(--primary-font-color-dark);
 }
 
 nav a:visited {
@@ -64,21 +70,23 @@ nav a.active {
 
 /* Main */
 main {
-  margin: var(--space-4) var(--space-2);
+  /* margin: 0 var(--space-2); */
   flex-grow: 1;
 }
 
 .hero {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   margin: 0 0 var(--space-3);
+  background-image: url("./assets/hero-image.png");
+  min-height: 500px;
+  background-size: cover;
 }
 
 .slogan {
-  display: flex;
-  align-items: flex-end;
-  min-height: 5rem;
-  width: 8rem;
+  font-size: 1.2rem;
 }
 
 .slogan p {
