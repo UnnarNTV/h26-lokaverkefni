@@ -70,4 +70,5 @@ main {
 footer {
   background-color: var(--ternary-color);
   padding: var(--space-2);
+  border-top: 2px solid var(--secondary-color);
 }
