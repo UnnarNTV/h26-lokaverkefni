@@ -1,8 +1,9 @@
 /* Generic elements */
 :root {
-  --primary-color: #faf2bf;
-  --secondary-color: #fbc800;
-  --ternary-color: #000000;
+  --primary-font-color-dark: #faf2bf;
+  --secondary-font-color-dark: #fbc800;
+  --ternary-color-dark: #000000;
+  --border-color-dark: #fbc800;
 
   --space-2: 8px;
   --space-3: 16px;
@@ -24,20 +25,25 @@ body {
   background-image: url("./assets/stone-wall.png");
   background-repeat: repeat;
   background-size: 90%;
-  color: var(--primary-color);
+  color: var(--primary-font-color-dark);
+  margin: 0;
+}
+
+h1 {
+  color: var(--secondary-font-color-dark);
   margin: 0;
 }
 
 /* Header */
 header {
-  background-color: var(--ternary-color);
+  background-color: var(--ternary-color-dark);
 }
 nav {
   display: flex;
   justify-content: center;
   gap: var(--space-3);
   padding: var(--space-2);
-  border-bottom: 1px solid var(--secondary-color);
+  border-bottom: 1px solid var(--border-color-dark);
 }
 
 nav a {
@@ -45,12 +51,12 @@ nav a {
 }
 
 nav a:visited {
-  color: var(--primary-color);
+  color: var(--primary-font-color-dark);
 }
 
 nav a.active {
   color: orange;
-  text-shadow: 0 0 7px var(--secondary-color);
+  text-shadow: 0 0 7px var(--secondary-font-color-dark);
   text-decoration: underline;
 }
 
@@ -60,15 +66,19 @@ main {
   flex-grow: 1;
 }
 
+.hero {
+  display: flex;
+}
+
 .card {
-  border: 5px double var(--secondary-color);
+  border: 5px double var(--secondary-font-color-dark);
   padding: var(--space-2) var(--space-3);
   background-color: #00000080;
 }
 
 /* Footer */
 footer {
-  background-color: var(--ternary-color);
+  background-color: var(--ternary-color-dark);
   padding: var(--space-2);
-  border-top: 2px solid var(--secondary-color);
+  border-top: 2px solid var(--border-color-dark);
 }
