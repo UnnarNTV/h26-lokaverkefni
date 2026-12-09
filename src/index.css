@@ -128,5 +128,5 @@ main {
 footer {
   background-color: var(--ternary-color-dark);
   padding: var(--space-2);
-  border-top: 2px solid var(--border-color-dark);
+  border-top: 1px solid var(--border-color-dark);
 }
