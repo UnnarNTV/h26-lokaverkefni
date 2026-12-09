@@ -30,8 +30,10 @@ body {
 }
 
 h1 {
+  font-size: 2.7rem;
   color: var(--secondary-font-color-dark);
   margin: 0;
+  text-wrap: nowrap;
 }
 
 /* Header */
@@ -68,6 +70,20 @@ main {
 
 .hero {
   display: flex;
+  justify-content: space-between;
+}
+
+.slogan {
+  display: flex;
+  align-items: flex-end;
+  min-height: 5rem;
+  width: 8rem;
+}
+
+.slogan p {
+  margin: 0;
+  text-align: center;
+  font-style: italic;
 }
 
 .card {
