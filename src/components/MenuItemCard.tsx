@@ -1,3 +1,4 @@
+import { useThemeContext } from "../hooks/useThemeContext";
 import type { MenuItem } from "../types/menu";
 
 type MenuItemCardProps = {
@@ -5,8 +6,9 @@ type MenuItemCardProps = {
 };
 
 export function MenuItemCard({ menuItem }: MenuItemCardProps) {
+  const { theme } = useThemeContext();
   return (
-    <div className="card--thin">
+    <div className={`card--thin ${theme}`}>
       <h3>{menuItem.name}</h3>
       <p>{menuItem.description}</p>
     </div>

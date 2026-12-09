@@ -6,6 +6,12 @@
   --ternary-color-dark: #000000;
   --border-color-dark: #fbc800;
 
+  --primary-font-color-light: #302b27;
+  --secondary-font-color-light: #926f37;
+  --heading-font-color-light: #926f37;
+  --ternary-color-light: #ffffff;
+  --border-color-light: #926f37;
+
   --space-2: 8px;
   --space-3: 16px;
   --space-4: 24px;
@@ -20,6 +26,21 @@
 
 * {
   box-sizing: border-box;
+  transition:
+    color 0.5s,
+    background-color 0.5s;
+}
+
+.dark {
+  color: var(--primary-font-color-dark);
+  background-color: var(--ternary-color-dark);
+  border-color: var(--border-color-dark);
+}
+
+.light {
+  color: var(--primary-font-color-light);
+  background-color: var(--ternary-color-light);
+  border-color: var(--border-color-light);
 }
 
 body {
@@ -63,18 +84,31 @@ nav {
   gap: var(--space-3);
 }
 
-nav a {
+nav a.dark {
   text-decoration: none;
   color: var(--primary-font-color-dark);
 }
 
-nav a:visited {
+nav a.dark:visited {
   color: var(--primary-font-color-dark);
 }
 
-nav a.active {
+nav a.light {
+  text-decoration: none;
+  color: var(--primary-font-color-light);
+}
+nav a.light:visited {
+  color: var(--primary-font-color-light);
+}
+
+nav a.dark.active {
   color: orange;
   text-shadow: 0 0 7px var(--secondary-font-color-dark);
+  text-decoration: underline;
+}
+nav a.light.active {
+  color: rgb(219, 139, 20);
+  text-shadow: 0 0 7px var(--secondary-font-color-light);
   text-decoration: underline;
 }
 
@@ -111,7 +145,16 @@ main {
   margin: 0 0 var(--space-3);
   border: 5px double var(--secondary-font-color-dark);
   padding: var(--space-2) var(--space-3);
+}
+
+.card--normal.dark {
   background-color: #00000080;
+  border-color: var(--border-color-dark);
+}
+
+.card--normal.light {
+  background-color: #ffffff80;
+  border-color: var(--border-color-light);
 }
 
 .card--thin {
@@ -119,7 +162,16 @@ main {
   border: 1px solid var(--secondary-font-color-dark);
   padding: var(--space-2) var(--space-3);
   border-radius: 5px;
+}
+
+.card--thin.dark {
+  border-color: var(--border-color-dark);
   background-color: #00000080;
+}
+
+.card--thin.light {
+  border-color: var(--border-color-light);
+  background-color: #ffffff80;
 }
 
 .quote {

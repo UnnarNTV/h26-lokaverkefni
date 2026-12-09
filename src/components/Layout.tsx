@@ -1,24 +1,33 @@
 import { Link, NavLink, Outlet } from "react-router";
 import logo from "../assets/nordic-leaf-logo.png";
+import { useThemeContext } from "../hooks/useThemeContext";
 
 export function Layout() {
+  const { theme, switchTheme } = useThemeContext();
   return (
     <>
-      <header>
+      <header className={theme}>
         <img className="logo" src={logo} alt="Golden leaf company logo" />
+        <button onClick={switchTheme}>{theme}</button>
         <nav>
-          <NavLink to="/" end>
+          <NavLink to="/" end className={theme}>
             Heim
           </NavLink>
-          <NavLink to="/matsedill">Matseðill</NavLink>
-          <NavLink to="/um-okkur">Um okkur</NavLink>
-          <NavLink to="/hafa-samband">Hafðu samband</NavLink>
+          <NavLink to="/matsedill" className={theme}>
+            Matseðill
+          </NavLink>
+          <NavLink to="/um-okkur" className={theme}>
+            Um okkur
+          </NavLink>
+          <NavLink to="/hafa-samband" className={theme}>
+            Hafðu samband
+          </NavLink>
         </nav>
       </header>
       <main>
         <Outlet />
       </main>
-      <footer>
+      <footer className={theme}>
         <p>&copy; 2026 - Unnar Freyr Hlynsson</p>
       </footer>
     </>

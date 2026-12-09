@@ -9,6 +9,7 @@ import { MenuItem } from "./pages/MenuItem.tsx";
 import { About } from "./pages/About.tsx";
 import { Contact } from "./pages/Contact.tsx";
 import { NotFound } from "./pages/NotFound.tsx";
+import { ThemeContextProvider } from "./contexts/ThemeContextProvider.tsx";
 
 const router = createBrowserRouter([
   {
@@ -27,6 +28,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <ThemeContextProvider>
+      <RouterProvider router={router} />
+    </ThemeContextProvider>
   </StrictMode>,
 );

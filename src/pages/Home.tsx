@@ -1,5 +1,6 @@
 import { MenuItemCard } from "../components/MenuItemCard";
 import { useFetch } from "../hooks/useFetch";
+import { useThemeContext } from "../hooks/useThemeContext";
 import type { MenuResponse } from "../types/menu";
 import type { RandomQuote } from "../types/quote";
 
@@ -15,13 +16,15 @@ export function Home() {
     error: menuError,
   } = useFetch<MenuResponse>("/public/data/menu.json");
 
+  const { theme } = useThemeContext();
+
   return (
     <>
       <div className="hero">
         <h1>Nordic Bites</h1>
         <p className="slogan">Góður matur – góð stund</p>
       </div>
-      <section className="card--normal">
+      <section className={`card--normal ${theme}`}>
         <h2>Góð tilvitnun</h2>
         {quoteLoading ? (
           <p>Hleð inn tilvitnun...</p>
@@ -36,7 +39,7 @@ export function Home() {
           </>
         )}
       </section>
-      <section className="card--normal">
+      <section className={`card--normal ${theme}`}>
         <h2>Velkomin á Nordic Bites!</h2>
         <p>
           Á Nordic Bites mætast norræn matarhefð og nútímaleg matargerð í
@@ -48,7 +51,7 @@ export function Home() {
           að bjóða. <em>Góður matur – góð stund.</em>
         </p>
       </section>
-      <section className="card--normal">
+      <section className={`card--normal ${theme}`}>
         <h2>Vinsælir réttir</h2>
         {menuLoading ? (
           <p>Hleð inn réttum...</p>
