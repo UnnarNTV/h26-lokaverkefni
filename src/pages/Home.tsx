@@ -9,18 +9,12 @@ export function Home() {
     loading: quoteLoading,
     error: quoteError,
   } = useFetch<RandomQuote>("https://dummyjson.com/quotes/random");
-
   const {
     data: menuData,
     loading: menuLoading,
     error: menuError,
   } = useFetch<MenuResponse>("/public/data/menu.json");
 
-  if (quoteLoading || menuLoading) return <h1>Loading data</h1>;
-  if (quoteError) return <h1>{quoteError}</h1>;
-  if (menuError) return <h1>{menuError}</h1>;
-  if (!quoteData) return <h1>No data found!</h1>;
-  if (!menuData) return <h1>No data found!</h1>;
   return (
     <>
       <div className="hero">
@@ -29,8 +23,18 @@ export function Home() {
       </div>
       <section className="card--normal">
         <h2>Góð tilvitnun</h2>
-        <p className="quote">"{quoteData.quote}"</p>
-        <p className="author">- {quoteData.author}</p>
+        {quoteLoading ? (
+          <p>Hleð inn tilvitnun...</p>
+        ) : quoteError ? (
+          <p>{quoteError}</p>
+        ) : !quoteData ? (
+          <p>No quote found!</p>
+        ) : (
+          <>
+            <p className="quote">"{quoteData.quote}"</p>
+            <p className="author">- {quoteData.author}</p>
+          </>
+        )}
       </section>
       <section className="card--normal">
         <h2>Velkomin á Nordic Bites!</h2>
@@ -46,9 +50,19 @@ export function Home() {
       </section>
       <section className="card--normal">
         <h2>Vinsælir réttir</h2>
-        {menuData.menuItems.slice(0, 3).map((menuItem) => (
-          <MenuItemCard key={menuItem.id} menuItem={menuItem} />
-        ))}
+        {menuLoading ? (
+          <p>Hleð inn réttum...</p>
+        ) : menuError ? (
+          <p>{menuError}</p>
+        ) : !menuData ? (
+          <p>Enginn réttur fannst!</p>
+        ) : (
+          menuData.menuItems
+            .slice(0, 3)
+            .map((menuItem) => (
+              <MenuItemCard key={menuItem.id} menuItem={menuItem} />
+            ))
+        )}
       </section>
     </>
   );
