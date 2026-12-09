@@ -71,6 +71,7 @@ main {
 .hero {
   display: flex;
   justify-content: space-between;
+  margin: 0 0 var(--space-3);
 }
 
 .slogan {
@@ -86,10 +87,18 @@ main {
   font-style: italic;
 }
 
-.card {
+.card--normal {
   margin: 0 0 var(--space-2);
   border: 5px double var(--secondary-font-color-dark);
   padding: var(--space-2) var(--space-3);
+  background-color: #00000080;
+}
+
+.card--thin {
+  margin: 0 0 var(--space-2);
+  border: 1px solid var(--secondary-font-color-dark);
+  padding: var(--space-2) var(--space-3);
+  border-radius: 5px;
   background-color: #00000080;
 }
 

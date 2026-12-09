@@ -6,7 +6,7 @@ type MenuItemCardProps = {
 
 export function MenuItemCard({ menuItem }: MenuItemCardProps) {
   return (
-    <div className="card">
+    <div className="card--thin">
       <h3>{menuItem.name}</h3>
       <p>{menuItem.description}</p>
     </div>
