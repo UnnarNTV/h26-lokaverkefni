@@ -7,7 +7,7 @@ export function Layout() {
   return (
     <>
       <header className={theme}>
-        <img className="logo" src={logo} alt="Golden leaf company logo" />
+        <img className="logo" src={logo} alt="Golden leaf Nordic Bites logo" />
         <button onClick={switchTheme}>{theme}</button>
         <nav>
           <NavLink to="/" end className={theme}>
@@ -24,7 +24,7 @@ export function Layout() {
           </NavLink>
         </nav>
       </header>
-      <main>
+      <main className={theme}>
         <Outlet />
       </main>
       <footer className={theme}>
