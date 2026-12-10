@@ -8,7 +8,7 @@ export function Layout() {
   return (
     <>
       <header className={theme}>
-        <div className="upper-row">
+        <div className="upper-row container">
           <div></div>
           <img
             className="logo"
