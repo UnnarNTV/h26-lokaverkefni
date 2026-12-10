@@ -26,7 +26,7 @@ export function Home() {
       </div>
       <div className="container">
         <section className={`card--normal ${theme}`}>
-          <h2>Góð tilvitnun</h2>
+          <h2>Orð til umhugsunar</h2>
           {quoteLoading ? (
             <p>Hleð inn tilvitnun...</p>
           ) : quoteError ? (

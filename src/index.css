@@ -63,6 +63,7 @@ h2 {
 .container {
   max-width: 750px;
   margin: 0 auto;
+  padding: var(--space-2);
 }
 
 /* Header */
@@ -178,9 +179,24 @@ main.light {
   text-align: center;
   font-style: italic;
 }
+
+img.about-image {
+  max-width: 100%;
+  display: block;
+  height: auto;
+  border: 1px solid;
+}
+
+img.about-image.dark {
+  border-color: var(--border-color-dark);
+}
+
+img.about-image.light {
+  border-color: var(--border-color-light);
+}
 .card--normal,
 .card--thin {
-  margin: 0 var(--space-2) var(--space-3);
+  margin: var(--space-2) 0 var(--space-3);
 }
 
 .card--normal {
