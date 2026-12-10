@@ -1,14 +1,28 @@
 import { Link, NavLink, Outlet } from "react-router";
 import logo from "../assets/nordic-leaf-logo.png";
 import { useThemeContext } from "../hooks/useThemeContext";
+import { Moon, Sun } from "lucide-react";
 
 export function Layout() {
   const { theme, switchTheme } = useThemeContext();
   return (
     <>
       <header className={theme}>
-        <img className="logo" src={logo} alt="Golden leaf Nordic Bites logo" />
-        <button onClick={switchTheme}>{theme}</button>
+        <div className="upper-row">
+          <div></div>
+          <img
+            className="logo"
+            src={logo}
+            alt="Golden leaf Nordic Bites logo"
+          />
+          <button
+            className={`theme-button ${theme}`}
+            aria-label="Dark/Light theme switch button"
+            onClick={switchTheme}
+          >
+            {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
+          </button>
+        </div>
         <nav>
           <NavLink to="/" end className={theme}>
             Heim

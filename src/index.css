@@ -69,9 +69,31 @@ header {
   padding: var(--space-2);
 }
 
+.upper-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
 .logo {
   width: 3rem;
   padding-bottom: var(--space-2);
+}
+
+.theme-button {
+  height: 2rem;
+  border-radius: 5px;
+  transition: none;
+}
+
+.theme-button.dark {
+  border-color: var(--border-color-dark);
+  color: var(--primary-font-color-dark);
+}
+
+.theme-button.light {
+  border-color: var(--border-color-light);
+  color: var(--primary-font-color-light);
 }
 
 nav {
@@ -140,6 +162,7 @@ main.light {
 }
 
 .slogan {
+  color: var(--primary-font-color-dark);
   font-size: 1.2rem;
   text-shadow: 0 0 3px #000000;
 }
