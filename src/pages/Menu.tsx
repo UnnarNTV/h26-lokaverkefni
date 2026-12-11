@@ -14,7 +14,7 @@ export function Menu() {
   const menuCategories: MenuCategory[] = data.categories;
   const menuItems: MenuItem[] = data.menuItems;
   return (
-    <div className={`card--normal ${theme}`}>
+    <div className={`menu-container card--normal ${theme}`}>
       <h2 className="centered">Matseðill</h2>
       <div className="menu">
         {menuItems.map((menuItem) => (
