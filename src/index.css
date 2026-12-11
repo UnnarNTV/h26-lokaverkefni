@@ -277,6 +277,37 @@ footer {
   margin: var(--space-2);
 }
 
+/* Contact page */
+.form-container {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: var(--space-2);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+}
+
+label {
+  margin-top: var(--space-2);
+}
+
+select {
+  max-width: 10rem;
+}
+
+textarea {
+  height: 10rem;
+}
+
+.button--submit {
+  max-width: 5rem;
+  padding: var(--space-2);
+  margin-top: var(--space-2);
+}
+
 /* Page not found */
 .center-content {
 }
