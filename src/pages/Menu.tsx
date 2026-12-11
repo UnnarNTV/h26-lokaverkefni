@@ -1,8 +1,10 @@
 import { MenuItemCard } from "../components/MenuItemCard";
 import { useFetch } from "../hooks/useFetch";
+import { useThemeContext } from "../hooks/useThemeContext";
 import type { MenuCategory, MenuItem, MenuResponse } from "../types/menu";
 
 export function Menu() {
+  const { theme } = useThemeContext();
   const { data, loading, error } = useFetch<MenuResponse>(
     "/public/data/menu.json",
   );
@@ -12,11 +14,13 @@ export function Menu() {
   const menuCategories: MenuCategory[] = data.categories;
   const menuItems: MenuItem[] = data.menuItems;
   return (
-    <div className="container">
-      <h1>Our Menu</h1>
-      {menuItems.map((menuItem) => (
-        <MenuItemCard key={menuItem.id} menuItem={menuItem} />
-      ))}
+    <div className={`card--normal ${theme}`}>
+      <h2 className="centered">Matseðill</h2>
+      <div className="menu">
+        {menuItems.map((menuItem) => (
+          <MenuItemCard key={menuItem.id} menuItem={menuItem} />
+        ))}
+      </div>
     </div>
   );
 }

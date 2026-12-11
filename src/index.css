@@ -60,6 +60,10 @@ h2 {
   text-align: left;
 }
 
+h2.centered {
+  text-align: center;
+}
+
 a.light,
 a.dark {
   background-color: transparent;
@@ -251,6 +255,21 @@ footer {
   background-color: var(--ternary-color-dark);
   padding: var(--space-2);
   border-top: 1px solid var(--border-color-dark);
+}
+
+/* Page related styling */
+/* Menu */
+@media only screen and (min-width: 692px) {
+  .menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    column-gap: 50px;
+  }
+
+  .menu div {
+    width: 300px;
+  }
 }
 
 /* Page not found */
