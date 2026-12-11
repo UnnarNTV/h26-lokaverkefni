@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { useThemeContext } from "../hooks/useThemeContext";
 import type { MenuItem } from "../types/menu";
 
@@ -11,6 +12,9 @@ export function MenuItemCard({ menuItem }: MenuItemCardProps) {
     <div className={`card--thin ${theme}`}>
       <h3>{menuItem.name}</h3>
       <p>{menuItem.description}</p>
+      <Link to={`/matsedill/${menuItem.id}`} className={theme}>
+        Nánar
+      </Link>
     </div>
   );
 }

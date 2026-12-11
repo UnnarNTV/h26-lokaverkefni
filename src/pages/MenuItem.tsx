@@ -1,3 +1,43 @@
+import { Link, useParams } from "react-router";
+import { useFetch } from "../hooks/useFetch";
+import type { MenuResponse } from "../types/menu";
+import { useThemeContext } from "../hooks/useThemeContext";
+
 export function MenuItem() {
-  return <h1>Menu Item</h1>;
+  const { theme } = useThemeContext();
+  const { id } = useParams();
+  const { data, loading, error } = useFetch<MenuResponse>(
+    "/public/data/menu.json",
+  );
+  const menuItem = data?.menuItems.find(
+    (menuItem) => menuItem.id === Number(id),
+  );
+  const category = data?.categories.find(
+    (category) => category.id === menuItem?.category,
+  );
+  return (
+    <div className="container">
+      <section className={`card--normal ${theme}`}>
+        <h2>
+          {menuItem?.name} - {menuItem?.price}kr.{" "}
+          {menuItem?.vegetarian && <span className="vegan">Vegan</span>}
+        </h2>
+        <h3>Flokkur: {category?.name}</h3>
+        {menuItem && menuItem?.allergens.length > 0 ? (
+          <p>
+            Ofnæmisvaldar:
+            {menuItem?.allergens.map((allergen) => (
+              <span key={allergen}> {allergen} </span>
+            ))}
+          </p>
+        ) : (
+          <p>Engir ofnæmisvaldar</p>
+        )}
+        <p>{menuItem?.description}</p>
+        <Link to="/matsedill" className={theme}>
+          Aftur á matseðil
+        </Link>
+      </section>
+    </div>
+  );
 }

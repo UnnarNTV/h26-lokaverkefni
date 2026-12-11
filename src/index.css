@@ -60,6 +60,11 @@ h2 {
   text-align: left;
 }
 
+a.light,
+a.dark {
+  background-color: transparent;
+}
+
 .container {
   max-width: 750px;
   margin: 0 auto;
@@ -246,4 +251,19 @@ footer {
   background-color: var(--ternary-color-dark);
   padding: var(--space-2);
   border-top: 1px solid var(--border-color-dark);
+}
+
+/* Page not found */
+.center-content {
+}
+
+.center-content div {
+  text-align: center;
+}
+
+.not-found {
+  margin: var(--space-3);
+  text-align: center;
+  font-size: 2rem;
+  text-wrap: wrap;
 }

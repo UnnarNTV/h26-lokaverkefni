@@ -12,11 +12,11 @@ export function Menu() {
   const menuCategories: MenuCategory[] = data.categories;
   const menuItems: MenuItem[] = data.menuItems;
   return (
-    <>
+    <div className="container">
       <h1>Our Menu</h1>
       {menuItems.map((menuItem) => (
         <MenuItemCard key={menuItem.id} menuItem={menuItem} />
       ))}
-    </>
+    </div>
   );
 }
