@@ -22,7 +22,7 @@ export function Menu() {
         {menuCategories.map((category) =>
           menuItems.filter((menuItem) => menuItem.category === category.id)
             .length > 0 ? (
-            <div className="menu-category">
+            <div className="menu-category" key={category.id}>
               <h3>{category.name}</h3>
               <div className="menu-category-items">
                 {menuItems
