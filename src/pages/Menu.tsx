@@ -22,13 +22,15 @@ export function Menu() {
         {menuCategories.map((category) =>
           menuItems.filter((menuItem) => menuItem.category === category.id)
             .length > 0 ? (
-            <div>
+            <div className="menu-category">
               <h3>{category.name}</h3>
-              {menuItems
-                .filter((menuItem) => menuItem.category === category.id)
-                .map((menuItem) => (
-                  <MenuItemCard key={menuItem.id} menuItem={menuItem} />
-                ))}
+              <div className="menu-category-items">
+                {menuItems
+                  .filter((menuItem) => menuItem.category === category.id)
+                  .map((menuItem) => (
+                    <MenuItemCard key={menuItem.id} menuItem={menuItem} />
+                  ))}
+              </div>
             </div>
           ) : (
             ""

@@ -265,12 +265,23 @@ footer {
 @media only screen and (min-width: 692px) {
   .menu {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    column-gap: 50px;
+    flex-direction: column;
   }
 
-  .menu div {
+  .menu-category {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .menu-category-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 2rem;
+  }
+
+  .menu-category-items div {
     width: 300px;
     text-align: center;
   }
