@@ -262,6 +262,27 @@ footer {
 
 /* Page related styling */
 /* Menu */
+.search-filter {
+  text-align: center;
+}
+
+.search {
+  display: block;
+  margin: var(--space-2) auto;
+  padding: 0.3rem;
+}
+
+.button--filter {
+  margin: var(--space-2) var(--space-2);
+  padding: var(--space-2);
+  border-radius: 8px;
+}
+
+/* .button--filter.dark {
+  background-color: black;
+  border-color: var(--border-color-dark);
+} */
+
 @media only screen and (min-width: 692px) {
   .menu {
     display: flex;

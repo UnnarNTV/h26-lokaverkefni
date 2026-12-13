@@ -16,36 +16,63 @@ export function Menu() {
   const menuCategories: MenuCategory[] = data.categories;
   const menuItems: MenuItem[] = data.menuItems;
   const categoryFilter = searchParams.get("category");
+  const search = searchParams.get("search-filter") ?? "";
 
   // filter menu items if a category filter is active
-  const filteredMenuItems = menuItems.filter(
-    (menuItem) => !categoryFilter || menuItem.category === categoryFilter,
-  );
+  const filteredMenuItems = menuItems
+    .filter((menuItem) =>
+      menuItem.name.toLocaleLowerCase().includes(search.toLocaleLowerCase()),
+    )
+    .filter(
+      (menuItem) => !categoryFilter || menuItem.category === categoryFilter,
+    );
 
   function handleCategoryFilter(categoryId: string) {
-    setSearchParams({ category: categoryId });
+    setSearchParams({ category: categoryId, "search-filter": search });
   }
 
   function handleClearCategoryFilter() {
-    setSearchParams({ category: "" });
+    setSearchParams({ category: "", "search-filter": search });
+  }
+
+  function setSearchFilter(value: string) {
+    setSearchParams({
+      category: categoryFilter ? categoryFilter : "",
+      "search-filter": value,
+    });
   }
 
   return (
     <div className={`menu-container card--normal ${theme}`}>
-      {/* Category filter buttons */}
       <h2 className="centered">Matseðill</h2>
-      {/* Buttons that filter menu items by category */}
-      {menuCategories.map((category) => (
-        <button
-          key={`button-${category.id}`}
-          onClick={() => handleCategoryFilter(category.id)}
-        >
-          {category.name}
-        </button>
-      ))}
-      {menuCategories.length > 0 && (
-        <button onClick={handleClearCategoryFilter}>Hreinsa filter</button>
-      )}
+
+      {/* Category filter buttons and search bar*/}
+      <div className="search-filter">
+        <input
+          className="search"
+          type="search"
+          value={search}
+          onChange={(e) => setSearchFilter(e.target.value)}
+        />
+        {/* Buttons that filter menu items by category */}
+        {menuCategories.map((category) => (
+          <button
+            className={`button--filter ${theme}`}
+            key={`button-${category.id}`}
+            onClick={() => handleCategoryFilter(category.id)}
+          >
+            {category.name}
+          </button>
+        ))}
+        {menuCategories.length > 0 && (
+          <button
+            className={`button--filter ${theme}`}
+            onClick={handleClearCategoryFilter}
+          >
+            Hreinsa filter
+          </button>
+        )}
+      </div>
       <div className="menu">
         {/* For each category, I count the number of menu items belonging to it. If menu items exist for that category 
         I create a div that contins the category name and map every menu item belonging to it into a menu item card within it */}
