@@ -17,9 +17,23 @@ export function Menu() {
     <div className={`menu-container card--normal ${theme}`}>
       <h2 className="centered">Matseðill</h2>
       <div className="menu">
-        {menuItems.map((menuItem) => (
-          <MenuItemCard key={menuItem.id} menuItem={menuItem} />
-        ))}
+        {/* For each category, I count the number of menu items belonging to it. If menu items exist for that category 
+        I create a div that contins the category name and map every menu item belonging to it into a menu item card within it */}
+        {menuCategories.map((category) =>
+          menuItems.filter((menuItem) => menuItem.category === category.id)
+            .length > 0 ? (
+            <div>
+              <h3>{category.name}</h3>
+              {menuItems
+                .filter((menuItem) => menuItem.category === category.id)
+                .map((menuItem) => (
+                  <MenuItemCard key={menuItem.id} menuItem={menuItem} />
+                ))}
+            </div>
+          ) : (
+            ""
+          ),
+        )}
       </div>
     </div>
   );
