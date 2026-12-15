@@ -278,11 +278,6 @@ footer {
   border-radius: 8px;
 }
 
-/* .button--filter.dark {
-  background-color: black;
-  border-color: var(--border-color-dark);
-} */
-
 @media only screen and (min-width: 692px) {
   .menu {
     display: flex;
