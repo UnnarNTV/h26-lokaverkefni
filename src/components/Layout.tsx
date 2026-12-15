@@ -2,9 +2,11 @@ import { Link, NavLink, Outlet } from "react-router";
 import logo from "../assets/nordic-leaf-logo.png";
 import { useThemeContext } from "../hooks/useThemeContext";
 import { Moon, Sun } from "lucide-react";
+import { printOpening } from "../support/opening";
 
 export function Layout() {
   const { theme, switchTheme } = useThemeContext();
+  console.log(printOpening());
   return (
     <>
       <header className={theme}>
@@ -43,6 +45,7 @@ export function Layout() {
       </main>
       <footer className={theme}>
         <p>&copy; 2026 - Unnar Freyr Hlynsson</p>
+        <p>{printOpening()}</p>
       </footer>
     </>
   );
