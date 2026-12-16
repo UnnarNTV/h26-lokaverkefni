@@ -96,7 +96,7 @@ export function Contact() {
 
     // Clean up the form and give feedback of success in the form of a toast
     setForm({ name: "", email: "", reason: "", message: "" });
-    toast.success("Skilaboð send!");
+    toast.success("Form sent!");
   }
 
   const { theme } = useThemeContext();
