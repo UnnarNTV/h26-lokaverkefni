@@ -1,41 +1,57 @@
-import { useState } from "react";
+import { useState, type SubmitEvent } from "react";
 import { useThemeContext } from "../hooks/useThemeContext";
 
 export function Contact() {
   type FormData = {
     name: string;
+    email: string;
+  };
+
+  type FormErrors = {
+    name: null | string;
+    email: null | string;
   };
 
   // Form input data state
-  const [form, setForm] = useState<FormData>({ name: "" });
+  const [form, setForm] = useState<FormData>({ name: "", email: "" });
 
   // Current errors in the form
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState<FormErrors>({ name: null, email: null });
 
   // Keeps track of the name field input
   function handleNameChange(input: string) {
     setForm({ ...form, name: input });
   }
 
+  // Keeps track of the email field input
+  function handleEmailChange(input: string) {
+    setForm({ ...form, email: input });
+  }
+
   // Checks that the form is correclty filled in and returns any errors within it
   function validateForm(inputForm: FormData) {
-    let errors = {};
+    let errors: FormErrors = { name: null, email: null };
     if (inputForm.name.length === 0) {
       errors = { ...errors, name: "Verður að fylla út nafn!" };
+    }
+    if (inputForm.email.length === 0) {
+      errors = { ...errors, email: "Verður að fylla út tölvupóst!" };
+    } else if (!inputForm.email.includes("@")) {
+      errors = { ...errors, email: "Verður að vera gilt tölvupóstfang!" };
     }
 
     return errors;
   }
 
-  function handleSubmit(e: Event) {
+  function handleSubmit(e: SubmitEvent) {
     e.preventDefault();
     const newErrors = validateForm(form);
     setErrors(newErrors);
 
     // If there are errors we show them and do not clear the form
-    if (Object.keys(newErrors).length > 0) return;
+    if (!Object.values(newErrors).every((error) => !error)) return;
 
-    setForm({ name: "" });
+    setForm({ name: "", email: "" });
   }
 
   const { theme } = useThemeContext();
@@ -57,7 +73,14 @@ export function Contact() {
           </div>
           <div className="form-field">
             <label htmlFor="email">Tölvupóstur:</label>
-            <input type="email" id="email" required />
+            <input
+              onChange={(e) => handleEmailChange(e.target.value)}
+              value={form.email}
+              type="email"
+              id="email"
+              required
+            />
+            {errors.email && <p>{errors.email}</p>}
           </div>
           <div className="form-field">
             <label htmlFor="contact-type">Ástæða:</label>
