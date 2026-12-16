@@ -334,8 +334,9 @@ textarea {
 
 .button--submit {
   max-width: 5rem;
-  padding: var(--space-2);
+  padding: var(--space-2) var(--space-3);
   margin-top: var(--space-2);
+  border-radius: 7px;
 }
 
 .error-text {

@@ -138,7 +138,7 @@ export function Contact() {
             <label htmlFor="message">Skilaboð:</label>
             <textarea name="message" id="message" required />
           </div>
-          <button className="button--submit" type="submit">
+          <button className={`button--submit ${theme}`} type="submit">
             Senda
           </button>
         </form>
