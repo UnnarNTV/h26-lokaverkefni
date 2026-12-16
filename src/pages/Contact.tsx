@@ -1,18 +1,21 @@
 import { useState, type SubmitEvent } from "react";
 import { useThemeContext } from "../hooks/useThemeContext";
 import { TriangleExclamationPoint } from "lucide-react";
+import { toast } from "sonner";
 
 export function Contact() {
   type FormData = {
     name: string;
     email: string;
     reason: string;
+    message: string;
   };
 
   type FormErrors = {
     name: null | string;
     email: null | string;
     reason: null | string;
+    message: null | string;
   };
 
   // Form input data state
@@ -20,6 +23,7 @@ export function Contact() {
     name: "",
     email: "",
     reason: "",
+    message: "",
   });
 
   // Current errors in the form
@@ -27,6 +31,7 @@ export function Contact() {
     name: null,
     email: null,
     reason: null,
+    message: null,
   });
 
   // Keeps track of the name field input
@@ -44,9 +49,19 @@ export function Contact() {
     setForm({ ...form, reason: input });
   }
 
+  // Keeps track of the message field input
+  function handleMessageChange(input: string) {
+    setForm({ ...form, message: input });
+  }
+
   // Checks that the form is correclty filled in and returns any errors within it
   function validateForm(inputForm: FormData) {
-    let errors: FormErrors = { name: null, email: null, reason: null };
+    let errors: FormErrors = {
+      name: null,
+      email: null,
+      reason: null,
+      message: null,
+    };
     // Name field validation
     if (inputForm.name.length === 0) {
       errors = { ...errors, name: "Verður að fylla út nafn!" };
@@ -61,6 +76,13 @@ export function Contact() {
     if (inputForm.reason.length === 0) {
       errors = { ...errors, reason: "Verður að velja ástæðu úr lista!" };
     }
+    // Message field validation
+    if (inputForm.message.trim().length < 10) {
+      errors = {
+        ...errors,
+        message: "Skilaboð verða að vera a.m.k 10 stafir!",
+      };
+    }
     return errors;
   }
 
@@ -72,7 +94,8 @@ export function Contact() {
     // If there are errors we show them and do not clear the form
     if (!Object.values(newErrors).every((error) => !error)) return;
 
-    setForm({ name: "", email: "", reason: "" });
+    toast.success("Skilaboð send!");
+    setForm({ name: "", email: "", reason: "", message: "" });
   }
 
   const { theme } = useThemeContext();
@@ -136,7 +159,19 @@ export function Contact() {
           </div>
           <div className="form-field">
             <label htmlFor="message">Skilaboð:</label>
-            <textarea name="message" id="message" required />
+            <textarea
+              onChange={(e) => handleMessageChange(e.target.value)}
+              value={form.message}
+              name="message"
+              id="message"
+              required
+            />
+            {errors.message && (
+              <p className="error-text">
+                <TriangleExclamationPoint height={14} />
+                {errors.message}
+              </p>
+            )}
           </div>
           <button className={`button--submit ${theme}`} type="submit">
             Senda

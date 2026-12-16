@@ -3,6 +3,7 @@ import logo from "../assets/nordic-leaf-logo.png";
 import { useThemeContext } from "../hooks/useThemeContext";
 import { Moon, Sun } from "lucide-react";
 import { printOpening } from "../support/opening";
+import { Toaster } from "sonner";
 
 export function Layout() {
   const { theme, switchTheme } = useThemeContext();
@@ -46,6 +47,7 @@ export function Layout() {
         <p>&copy; 2026 - Unnar Freyr Hlynsson</p>
         <p>{printOpening()}</p>
       </footer>
+      <Toaster position="bottom-center" />
     </>
   );
 }
