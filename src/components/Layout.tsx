@@ -6,7 +6,6 @@ import { printOpening } from "../support/opening";
 
 export function Layout() {
   const { theme, switchTheme } = useThemeContext();
-  console.log(printOpening());
   return (
     <>
       <header className={theme}>
