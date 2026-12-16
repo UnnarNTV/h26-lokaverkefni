@@ -94,8 +94,9 @@ export function Contact() {
     // If there are errors we show them and do not clear the form
     if (!Object.values(newErrors).every((error) => !error)) return;
 
-    toast.success("Skilaboð send!");
+    // Clean up the form and give feedback of success in the form of a toast
     setForm({ name: "", email: "", reason: "", message: "" });
+    toast.success("Skilaboð send!");
   }
 
   const { theme } = useThemeContext();
