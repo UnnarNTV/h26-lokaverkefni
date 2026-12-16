@@ -6,18 +6,28 @@ export function Contact() {
   type FormData = {
     name: string;
     email: string;
+    reason: string;
   };
 
   type FormErrors = {
     name: null | string;
     email: null | string;
+    reason: null | string;
   };
 
   // Form input data state
-  const [form, setForm] = useState<FormData>({ name: "", email: "" });
+  const [form, setForm] = useState<FormData>({
+    name: "",
+    email: "",
+    reason: "",
+  });
 
   // Current errors in the form
-  const [errors, setErrors] = useState<FormErrors>({ name: null, email: null });
+  const [errors, setErrors] = useState<FormErrors>({
+    name: null,
+    email: null,
+    reason: null,
+  });
 
   // Keeps track of the name field input
   function handleNameChange(input: string) {
@@ -29,18 +39,28 @@ export function Contact() {
     setForm({ ...form, email: input });
   }
 
+  // Keeps track of the contact reason field input
+  function handleReasonChange(input: string) {
+    setForm({ ...form, reason: input });
+  }
+
   // Checks that the form is correclty filled in and returns any errors within it
   function validateForm(inputForm: FormData) {
-    let errors: FormErrors = { name: null, email: null };
+    let errors: FormErrors = { name: null, email: null, reason: null };
+    // Name field validation
     if (inputForm.name.length === 0) {
       errors = { ...errors, name: "Verður að fylla út nafn!" };
     }
+    // Email field validation
     if (inputForm.email.length === 0) {
       errors = { ...errors, email: "Verður að fylla út tölvupóst!" };
     } else if (!inputForm.email.includes("@")) {
       errors = { ...errors, email: "Verður að vera gilt tölvupóstfang!" };
     }
-
+    // Reason for contact field validation
+    if (inputForm.reason.length === 0) {
+      errors = { ...errors, reason: "Verður að velja ástæðu úr lista!" };
+    }
     return errors;
   }
 
@@ -52,7 +72,7 @@ export function Contact() {
     // If there are errors we show them and do not clear the form
     if (!Object.values(newErrors).every((error) => !error)) return;
 
-    setForm({ name: "", email: "" });
+    setForm({ name: "", email: "", reason: "" });
   }
 
   const { theme } = useThemeContext();
@@ -95,20 +115,32 @@ export function Contact() {
           </div>
           <div className="form-field">
             <label htmlFor="contact-type">Ástæða:</label>
-            <select id="contact-type" required defaultValue="none">
-              <option value="none">-Veldu ástæðu-</option>
+            <select
+              onChange={(e) => handleReasonChange(e.target.value)}
+              id="contact-type"
+              required
+              defaultValue=""
+              value={form.reason}
+            >
+              <option value="">-Veldu ástæðu-</option>
               <option value="general">Almenn fyrirspurn</option>
               <option value="bookings">Bókanir</option>
               <option value="company-service">Fyrirtækjaþjónusta</option>
             </select>
-            <div className="form-field">
-              <label htmlFor="message">Skilaboð:</label>
-              <textarea name="message" id="message" required />
-            </div>
-            <button className="button--submit" type="submit">
-              Senda
-            </button>
+            {errors.reason && (
+              <p className="error-text">
+                <TriangleExclamationPoint height={14} />
+                {errors.reason}
+              </p>
+            )}
           </div>
+          <div className="form-field">
+            <label htmlFor="message">Skilaboð:</label>
+            <textarea name="message" id="message" required />
+          </div>
+          <button className="button--submit" type="submit">
+            Senda
+          </button>
         </form>
       </div>
     </div>
