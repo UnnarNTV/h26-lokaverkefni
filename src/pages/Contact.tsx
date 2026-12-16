@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent } from "react";
 import { useThemeContext } from "../hooks/useThemeContext";
+import { TriangleExclamationPoint } from "lucide-react";
 
 export function Contact() {
   type FormData = {
@@ -69,7 +70,12 @@ export function Contact() {
               id="name"
               required
             />
-            {errors.name && <p>{errors.name}</p>}
+            {errors.name && (
+              <p className="error-text">
+                <TriangleExclamationPoint height={14} />
+                {errors.name}
+              </p>
+            )}
           </div>
           <div className="form-field">
             <label htmlFor="email">Tölvupóstur:</label>
@@ -80,7 +86,12 @@ export function Contact() {
               id="email"
               required
             />
-            {errors.email && <p>{errors.email}</p>}
+            {errors.email && (
+              <p className="error-text">
+                <TriangleExclamationPoint height={14} />
+                {errors.email}
+              </p>
+            )}
           </div>
           <div className="form-field">
             <label htmlFor="contact-type">Ástæða:</label>

@@ -338,6 +338,12 @@ textarea {
   margin-top: var(--space-2);
 }
 
+.error-text {
+  display: inline-flex;
+  align-items: center;
+  margin: var(--space-2) 0;
+}
+
 /* Page not found */
 .center-content {
 }
