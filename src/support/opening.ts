@@ -85,8 +85,8 @@ export function printOpening(): string {
   );
 
   // Produce todays opening and closing time
-  const openingDate = new Date();
-  const closingDate = new Date();
+  const openingDate: Date = new Date();
+  const closingDate: Date = new Date();
   if (currentOpening) {
     openingDate.setHours(
       currentOpening.openingHour,
@@ -132,6 +132,4 @@ export function printOpening(): string {
   } else {
     return "Could not find todays opening data";
   }
-
-  return openingDate.toString() + " " + closingDate.toString();
 }
