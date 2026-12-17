@@ -27,7 +27,10 @@ export function MenuItem() {
           <p>
             Ofnæmisvaldar:
             {menuItem?.allergens.map((allergen) => (
-              <span key={allergen}> {allergen} </span>
+              <span key={allergen} className={`allergen ${theme}`}>
+                {" "}
+                {allergen}{" "}
+              </span>
             ))}
           </p>
         ) : (

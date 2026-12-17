@@ -11,7 +11,9 @@
   --heading-font-color-light: #926f37;
   --ternary-color-light: #ffffff;
   --border-color-light: #926f37;
+  --alert-color: #d33e3e;
 
+  --space-min: 0.2rem;
   --space-2: 8px;
   --space-3: 16px;
   --space-4: 24px;
@@ -313,6 +315,15 @@ footer {
 
 .menu-container {
   margin: var(--space-2);
+}
+
+/* Menu item */
+.allergen {
+  color: var(--alert-color);
+  border: 1px solid var(--alert-color);
+  margin: var(--space-2);
+  padding: var(--space-min);
+  border-radius: 5px;
 }
 
 /* Contact page */
