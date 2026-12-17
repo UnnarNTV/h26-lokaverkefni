@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router";
 import { useFetch } from "../hooks/useFetch";
 import type { MenuResponse } from "../types/menu";
 import { useThemeContext } from "../hooks/useThemeContext";
+import { Leaf } from "lucide-react";
 
 export function MenuItem() {
   const { theme } = useThemeContext();
@@ -20,9 +21,14 @@ export function MenuItem() {
       <section className={`card--normal ${theme}`}>
         <h2>
           {menuItem?.name} - {menuItem?.price}kr.{" "}
-          {menuItem?.vegetarian && <span className="vegan">Vegan</span>}
         </h2>
-        <h3>Flokkur: {category?.name}</h3>
+        {menuItem?.vegetarian && (
+          <p className={`vegan ${theme}`}>
+            <Leaf />
+            Vegan
+          </p>
+        )}
+        <p>Flokkur: {category?.name}</p>
         {menuItem && menuItem?.allergens.length > 0 ? (
           <p>
             Ofnæmisvaldar:

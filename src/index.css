@@ -5,12 +5,15 @@
   --heading-font-color-dark: #ffe167;
   --ternary-color-dark: #000000;
   --border-color-dark: #fbc800;
+  --vegan-color-dark: #98bf8e;
 
   --primary-font-color-light: #302b27;
   --secondary-font-color-light: #926f37;
   --heading-font-color-light: #926f37;
   --ternary-color-light: #ffffff;
   --border-color-light: #926f37;
+  --vegan-color-light: #245c32;
+
   --alert-color: #d33e3e;
 
   --space-min: 0.2rem;
@@ -318,12 +321,28 @@ footer {
 }
 
 /* Menu item */
+.vegan {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  background-color: transparent;
+}
+
+.vegan.dark {
+  color: var(--vegan-color-dark);
+}
+
+.vegan.light {
+  color: var(--vegan-color-light);
+}
+
 .allergen {
   color: var(--alert-color);
   border: 1px solid var(--alert-color);
   margin: var(--space-2);
   padding: var(--space-min);
   border-radius: 5px;
+  text-transform: capitalize;
 }
 
 /* Contact page */
