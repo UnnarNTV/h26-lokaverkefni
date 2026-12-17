@@ -75,6 +75,13 @@ export function Menu() {
         )}
       </div>
       <div className="menu">
+        {/* If search term and/or filters find no menu items, inform the user */}
+        {filteredMenuItems.length === 0 && (
+          <div className="nothing-found">
+            <h2>Engir réttir fundust!</h2>
+            <p>Breyttu leitarorði eða síu til að finna rétti.</p>
+          </div>
+        )}
         {/* For each category, I count the number of menu items belonging to it. If menu items exist for that category 
         I create a div that contins the category name and map every menu item belonging to it into a menu item card within it */}
         {menuCategories.map((category) =>
