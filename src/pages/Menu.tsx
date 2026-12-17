@@ -53,6 +53,7 @@ export function Menu() {
           type="search"
           value={search}
           placeholder="Skrifaðu inn leitarorð"
+          aria-label="Innsláttarreitur fyrir leitarorð"
           onChange={(e) => setSearchFilter(e.target.value)}
         />
         {/* Buttons that filter menu items by category */}
@@ -70,7 +71,7 @@ export function Menu() {
             className={`button--filter ${theme}`}
             onClick={handleClearCategoryFilter}
           >
-            Hreinsa filter
+            Hreinsa síu
           </button>
         )}
       </div>
