@@ -358,7 +358,16 @@ textarea {
   border-radius: 7px;
 }
 
+.validation-error {
+  border-color: var(--alert-color);
+}
+
+.validation-error:focus {
+  outline-color: var(--alert-color);
+}
+
 .error-text {
+  color: var(--alert-color);
   display: inline-flex;
   align-items: center;
   margin: var(--space-2) 0;

@@ -112,6 +112,7 @@ export function Contact() {
               value={form.name}
               type="text"
               id="name"
+              className={`${errors.name && "validation-error"}`}
               required
             />
             {errors.name && (
@@ -128,6 +129,7 @@ export function Contact() {
               value={form.email}
               type="email"
               id="email"
+              className={`${errors.email && "validation-error"}`}
               required
             />
             {errors.email && (
@@ -145,6 +147,7 @@ export function Contact() {
               required
               defaultValue=""
               value={form.reason}
+              className={`${errors.reason && "validation-error"}`}
             >
               <option value="">-Veldu ástæðu-</option>
               <option value="general">Almenn fyrirspurn</option>
@@ -165,6 +168,7 @@ export function Contact() {
               value={form.message}
               name="message"
               id="message"
+              className={`${errors.message && "validation-error"}`}
               required
             />
             {errors.message && (
