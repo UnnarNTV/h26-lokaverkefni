@@ -52,6 +52,7 @@ export function Menu() {
           className="search"
           type="search"
           value={search}
+          placeholder="Skrifaðu inn leitarorð"
           onChange={(e) => setSearchFilter(e.target.value)}
         />
         {/* Buttons that filter menu items by category */}
