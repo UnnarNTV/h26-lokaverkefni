@@ -22,13 +22,7 @@ export function MenuItem() {
         <h2>
           {menuItem?.name} - {menuItem?.price}kr.{" "}
         </h2>
-        {menuItem?.vegetarian && (
-          <p className={`vegan ${theme}`}>
-            <Leaf />
-            Vegan
-          </p>
-        )}
-        <p>Flokkur: {category?.name}</p>
+
         {menuItem && menuItem?.allergens.length > 0 ? (
           <p>
             Ofnæmisvaldar:
@@ -42,6 +36,13 @@ export function MenuItem() {
         ) : (
           <p>Engir ofnæmisvaldar</p>
         )}
+        {menuItem?.vegetarian && (
+          <p className={`vegan ${theme}`}>
+            <Leaf />
+            Vegan
+          </p>
+        )}
+        <p>Flokkur: {category?.name}</p>
         <p>{menuItem?.description}</p>
         <Link to="/matsedill" className={theme}>
           Aftur á matseðil
