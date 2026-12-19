@@ -13,11 +13,13 @@ export function Layout() {
       <header className={theme}>
         <div className="upper-row container">
           <div></div>
-          <img
-            className="logo"
-            src={logo}
-            alt="Golden leaf Nordic Bites logo"
-          />
+          <Link to="/">
+            <img
+              className="logo"
+              src={logo}
+              alt="Golden leaf Nordic Bites logo"
+            />
+          </Link>
           <button
             className={`theme-button ${theme}`}
             aria-label="Dark/Light theme switch button"
