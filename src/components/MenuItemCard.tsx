@@ -19,7 +19,7 @@ export function MenuItemCard({ menuItem }: MenuItemCardProps) {
         </p>
       )}
       <p>{menuItem.description}</p>
-      <p>{menuItem.price}kr.</p>
+      <p>{menuItem.price.toLocaleString("de-DE")}kr.</p>
       <Link to={`/matsedill/${menuItem.id}`}>Nánar</Link>
     </div>
   );
