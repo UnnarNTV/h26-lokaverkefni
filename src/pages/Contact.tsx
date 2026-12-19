@@ -103,7 +103,7 @@ export function Contact() {
   return (
     <div className="form-container">
       <div className={`card--normal ${theme}`}>
-        <h2>Hafa samband</h2>
+        <h2>Hafðu samband</h2>
         <form noValidate onSubmit={(e) => handleSubmit(e)}>
           <div className="form-field">
             <label htmlFor="name">Nafn:</label>
