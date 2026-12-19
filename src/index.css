@@ -268,17 +268,25 @@ footer {
 .footer-container {
   display: flex;
   flex-direction: column;
+  gap: var(--space-3);
 }
 
 .info-container {
   display: flex;
   flex-direction: column;
-  margin: var(--space-2) 0;
+  /* margin: var(--space-2) 0; */
 }
 
 .info-container h4,
 .info-container p {
   margin: var(--space-min) 0;
+}
+
+@media only screen and (min-width: 692px) {
+  .footer-container {
+    flex-direction: row;
+    gap: var(--space-5);
+  }
 }
 
 /* Page related styling */
