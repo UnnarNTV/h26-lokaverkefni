@@ -46,14 +46,14 @@ export function Layout() {
       <footer className={theme}>
         <div className="container">
           <p>{printOpening()}</p>
-          <div className="footer-container">
-            <div className="info-container">
+          <div className="info-parent">
+            <div className="info-items">
               <h4>Opnunartímar</h4>
               <p>Mán–fim 11:30–21:00</p>
               <p>Fös–lau 11:30–22:00</p>
               <p>Sun 12:00–21:00</p>
             </div>
-            <div className="info-container">
+            <div className="info-items">
               <h4>Nordic Bites</h4>
               <p>Matarvegur 12 101 Rreykjavík</p>
               <p>
