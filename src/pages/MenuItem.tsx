@@ -44,9 +44,7 @@ export function MenuItem() {
         )}
         <p>Flokkur: {category?.name}</p>
         <p>{menuItem?.description}</p>
-        <Link to="/matsedill" className={theme}>
-          Aftur á matseðil
-        </Link>
+        <Link to="/matsedill">Aftur á matseðil</Link>
       </section>
     </div>
   );

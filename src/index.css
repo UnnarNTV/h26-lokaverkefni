@@ -15,6 +15,7 @@
   --vegan-color-light: #245c32;
 
   --alert-color: #d33e3e;
+  --link-color: #b87b1f;
 
   --space-min: 0.2rem;
   --space-2: 8px;
@@ -280,6 +281,10 @@ footer {
 .info-items h4,
 .info-items p {
   margin: var(--space-min) 0;
+}
+
+a {
+  color: var(--link-color);
 }
 
 /* Page related styling */

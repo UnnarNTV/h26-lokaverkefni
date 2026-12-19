@@ -20,9 +20,7 @@ export function MenuItemCard({ menuItem }: MenuItemCardProps) {
       )}
       <p>{menuItem.description}</p>
       <p>{menuItem.price}kr.</p>
-      <Link to={`/matsedill/${menuItem.id}`} className={theme}>
-        Nánar
-      </Link>
+      <Link to={`/matsedill/${menuItem.id}`}>Nánar</Link>
     </div>
   );
 }
