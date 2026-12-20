@@ -310,6 +310,12 @@ a {
   border-radius: 8px;
 }
 
+.selected-filter {
+  text-decoration: underline;
+  background-color: var(--link-color);
+  color: var(--ternary-color-dark);
+}
+
 .nothing-found {
   text-align: center;
 }

@@ -46,20 +46,20 @@ export function Menu() {
     <div className={`menu-container card--normal ${theme}`}>
       <h2 className="centered">Matseðill</h2>
 
-      {/* Category filter buttons and search bar*/}
+      {/* Search bar and category filter buttons*/}
       <div className="search-filter">
         <input
           className="search"
           type="search"
           value={search}
-          placeholder="Skrifaðu inn leitarorð"
-          aria-label="Innsláttarreitur fyrir leitarorð"
+          placeholder="Leita eftir nafni"
+          aria-label="Innsláttarreitur fyrir leit á nafni"
           onChange={(e) => setSearchFilter(e.target.value)}
         />
         {/* Buttons that filter menu items by category */}
         {menuCategories.map((category) => (
           <button
-            className={`button--filter ${theme}`}
+            className={`button--filter ${categoryFilter === category.id && "selected-filter"} ${theme}`}
             key={`button-${category.id}`}
             onClick={() => handleCategoryFilter(category.id)}
           >
