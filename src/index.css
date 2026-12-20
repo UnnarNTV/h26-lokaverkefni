@@ -92,11 +92,29 @@ p {
 /* Header */
 header {
   background-color: var(--ternary-color-dark);
+  /* display: flex; */
+  /* flex-direction: column; */
+  /* align-items: center; */
+  border-bottom: 1px solid var(--border-color-dark);
+  /* padding: var(--space-2); */
+}
+
+.header-content {
+  display: flex;
+  justify-content: flex-start;
+  align-items: normal;
+}
+
+.header-main {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  border-bottom: 1px solid var(--border-color-dark);
-  padding: var(--space-2);
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.header-logo-theme {
+  display: flex;
+  justify-content: space-between;
 }
 
 .upper-row {
@@ -105,9 +123,15 @@ header {
   justify-content: space-between;
 }
 
-.logo {
+.logo-small {
   width: 3rem;
   padding-bottom: var(--space-2);
+}
+
+.logo-big {
+  display: none;
+  width: 4rem;
+  margin: 0 var(--space-2) 0;
 }
 
 .theme-button {
@@ -159,6 +183,20 @@ nav a.light.active {
   color: rgb(219, 139, 20);
   text-shadow: 0 0 7px var(--secondary-font-color-light);
   text-decoration: underline;
+}
+
+@media only screen and (min-width: 540px) {
+  .logo-small {
+    display: none;
+  }
+  .logo-big {
+    display: block;
+  }
+
+  nav {
+    justify-content: flex-start;
+    margin-bottom: var(--space-3);
+  }
 }
 
 /* Main */
