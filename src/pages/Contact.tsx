@@ -145,7 +145,6 @@ export function Contact() {
               onChange={(e) => handleReasonChange(e.target.value)}
               id="contact-type"
               required
-              defaultValue=""
               value={form.reason}
               className={`${errors.reason && "validation-error"}`}
             >
