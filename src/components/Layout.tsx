@@ -55,47 +55,6 @@ export function Layout() {
             </nav>
           </div>
         </div>
-
-        {/* <div className="upper-row container">
-          <div></div>
-          <Link to="/">
-            <img
-              className="logo"
-              src={logo}
-              alt="Golden leaf Nordic Bites logo"
-            />
-          </Link>
-          <button
-            className={`theme-button ${theme}`}
-            aria-label="Dark/Light theme switch button"
-            onClick={switchTheme}
-          >
-            {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
-          </button>
-        </div>
-        <div className="lower-row container">
-          <Link to="/">
-            <img
-              className="logo"
-              src={logo}
-              alt="Golden leaf Nordic Bites logo"
-            />
-          </Link>
-          <nav>
-            <NavLink to="/" end className={theme}>
-              Heim
-            </NavLink>
-            <NavLink to="/matsedill" className={theme}>
-              Matseðill
-            </NavLink>
-            <NavLink to="/um-okkur" className={theme}>
-              Um okkur
-            </NavLink>
-            <NavLink to="/hafa-samband" className={theme}>
-              Hafðu samband
-            </NavLink>
-          </nav>
-        </div> */}
       </header>
       <main className={theme}>
         <Outlet />
