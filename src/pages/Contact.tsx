@@ -106,12 +106,12 @@ export function Contact() {
         <h2>Hafðu samband</h2>
         <form noValidate onSubmit={(e) => handleSubmit(e)}>
           <div className="form-field">
-            <label htmlFor="name">Nafn:</label>
+            <label htmlFor="name-input">Nafn:</label>
             <input
               onChange={(e) => handleNameChange(e.target.value)}
-              value={form.name}
+              id="name-input"
               type="text"
-              id="name"
+              value={form.name}
               className={`${errors.name && "validation-error"}`}
               required
             />
@@ -123,12 +123,12 @@ export function Contact() {
             )}
           </div>
           <div className="form-field">
-            <label htmlFor="email">Tölvupóstur:</label>
+            <label htmlFor="mail-input">Tölvupóstur:</label>
             <input
               onChange={(e) => handleEmailChange(e.target.value)}
-              value={form.email}
+              id="mail-input"
               type="email"
-              id="email"
+              value={form.email}
               className={`${errors.email && "validation-error"}`}
               required
             />
