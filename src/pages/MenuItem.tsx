@@ -25,7 +25,7 @@ export function MenuItem() {
       <div className="container center-content">
         <div className={`card--normal ${theme}`}>
           <h2 className="not-found">{<CircleExclamationPoint size={40} />}</h2>
-          <h2 className="not-found">Matur með auðkenni {id} fanns ekki!</h2>
+          <h2 className="not-found">Matur með auðkenni {id} fannst ekki!</h2>
           <Link to="/matsedill">Aftur á matseðil</Link>
         </div>
       </div>
