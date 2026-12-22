@@ -19,7 +19,7 @@ export function MenuItem() {
     (menuItem) => menuItem.id === Number(id),
   );
 
-  // if no menu item is found with the id specified in url
+  // If no menu item is found with the id specified in url
   if (!menuItem)
     return (
       <div className="container center-content">
