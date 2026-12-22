@@ -83,8 +83,8 @@ export function Menu() {
             <p>Breyttu leitarorði eða síu til að finna rétti.</p>
           </div>
         )}
-        {/* For each category, I count the number of menu items belonging to it. If menu items exist for that category 
-        I create a div that contins the category name and map every menu item belonging to it into a menu item card within it */}
+        {/* For each category, count the number of menu items belonging to it. If menu items exist for that category 
+        I create a div that contains the category name and map every menu item belonging to it into a menu item card within it */}
         {menuCategories.map((category) =>
           filteredMenuItems.filter(
             (menuItem) => menuItem.category === category.id,
