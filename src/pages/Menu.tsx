@@ -3,6 +3,7 @@ import { MenuItemCard } from "../components/MenuItemCard";
 import { useFetch } from "../hooks/useFetch";
 import { useThemeContext } from "../hooks/useThemeContext";
 import type { MenuCategory, MenuItem, MenuResponse } from "../types/menu";
+import { CategoryFilter } from "../components/CategoryFilter";
 
 export function Menu() {
   const { theme } = useThemeContext();
@@ -58,13 +59,12 @@ export function Menu() {
         />
         {/* Buttons that filter menu items by category */}
         {menuCategories.map((category) => (
-          <button
-            className={`button--filter ${categoryFilter === category.id && "selected-filter"} ${theme}`}
-            key={`button-${category.id}`}
-            onClick={() => handleCategoryFilter(category.id)}
-          >
-            {category.name}
-          </button>
+          <CategoryFilter
+            key={`filter-${category.id}`}
+            menuCategory={category}
+            selectedCategory={categoryFilter}
+            onCategoryFilter={() => handleCategoryFilter(category.id)}
+          />
         ))}
         {menuCategories.length > 0 && (
           <button
