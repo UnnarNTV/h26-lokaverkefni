@@ -44,12 +44,14 @@
   color: var(--primary-font-color-dark);
   background-color: var(--ternary-color-dark);
   border-color: var(--border-color-dark);
+  --secondary-font-color: var(--secondary-font-color-dark);
 }
 
 .light {
   color: var(--primary-font-color-light);
   background-color: var(--ternary-color-light);
   border-color: var(--border-color-light);
+  --secondary-font-color: var(--secondary-font-color-light);
 }
 
 body {
@@ -59,11 +61,18 @@ body {
 }
 
 h1 {
+  font-family: "Charis SIL", serif;
   font-size: 3rem;
   color: var(--heading-font-color-dark);
   text-shadow: 0 0 5px #000000;
   margin: 0;
   text-wrap: nowrap;
+}
+
+h2,
+h3 {
+  font-family: "Charis SIL", serif;
+  color: var(--secondary-font-color);
 }
 
 h2 {
@@ -241,7 +250,8 @@ main.light {
 
 .slogan {
   color: var(--primary-font-color-dark);
-  font-size: 1.2rem;
+  font-size: 2.5rem;
+  font-family: "Tangerine", cursive;
   text-shadow: 0 0 3px #000000;
 }
 
