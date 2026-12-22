@@ -83,6 +83,10 @@ p {
   line-height: 1.4rem;
 }
 
+button {
+  cursor: pointer;
+}
+
 .container {
   max-width: 750px;
   margin: 0 auto;
