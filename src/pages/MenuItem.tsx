@@ -37,7 +37,7 @@ export function MenuItem() {
     <div className="container">
       <section className={`card--normal ${theme}`}>
         <h2>
-          {menuItem?.name} - {menuItem?.price.toLocaleString("de-DE")}kr.{" "}
+          {menuItem?.name} - {menuItem?.price.toLocaleString("de-DE")} kr.{" "}
         </h2>
 
         {menuItem && menuItem?.allergens.length > 0 ? (
